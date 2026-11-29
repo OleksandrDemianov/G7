@@ -4,7 +4,7 @@ using System.Text;
 
 namespace LaboratoryWork5.Components.Systems
 {
-    public class VentilationSystem
+    public class VentilationSystem : IActuator
     {
         public bool IsOn { get; private set; }
 

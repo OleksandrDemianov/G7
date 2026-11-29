@@ -1,4 +1,5 @@
 ﻿
+using LaboratoryWork5.Components.Models;
 using System.Text.Json;
 using GrainStorageScada.Web.Models;
 using MQTTnet;
@@ -11,15 +12,18 @@ namespace GrainStorageScada.Web.Services
             new() { PropertyNameCaseInsensitive = true };
 
         private readonly LiveValuesCache _cache;
+        private readonly ActuatorStateCache _actuatorCache;
         private readonly IConfiguration _config;
         private readonly ILogger<MqttListener> _logger;
 
         public MqttListener(
             LiveValuesCache cache,
+            ActuatorStateCache actuatorCache,
             IConfiguration config,
             ILogger<MqttListener> logger)
         {
             _cache = cache;
+            _actuatorCache = actuatorCache;
             _config = config;
             _logger = logger;
         }
@@ -42,6 +46,7 @@ namespace GrainStorageScada.Web.Services
             var subscribeOptions = factory
                 .CreateSubscribeOptionsBuilder()
                 .WithTopicFilter(_config["Mqtt:TopicFilter"]!)
+                .WithTopicFilter(_config["Mqtt:ActuatorTopicFilter"]!)
                 .Build();
 
             while (!stoppingToken.IsCancellationRequested)
@@ -59,8 +64,9 @@ namespace GrainStorageScada.Web.Services
                             subscribeOptions, stoppingToken);
 
                         _logger.LogInformation(
-                            "Підписано на {Filter}",
-                            _config["Mqtt:TopicFilter"]);
+                            "Підписано на {SensorFilter} та {ActuatorFilter}",
+                            _config["Mqtt:TopicFilter"],
+                            _config["Mqtt:ActuatorTopicFilter"]);
                     }
 
                     await Task.Delay(
@@ -89,9 +95,32 @@ namespace GrainStorageScada.Web.Services
             try
             {
                 string topic = e.ApplicationMessage.Topic;
+
                 string json =
                     e.ApplicationMessage.ConvertPayloadToString();
 
+                // Обробка станів виконавчих механізмів
+                if (topic.Contains("/actuators/"))
+                {
+                    ActuatorPayload? actuatorPayload =
+                        JsonSerializer.Deserialize<ActuatorPayload>(
+                            json, JsonOptions);
+
+                    if (actuatorPayload is not null)
+                    {
+                        _actuatorCache.Update(new ActuatorState
+                        {
+                            Topic = topic,
+                            IsOn = actuatorPayload.IsOn,
+                            Reason = actuatorPayload.Reason,
+                            ChangedAtUtc = actuatorPayload.ChangedAtUtc
+                        });
+                    }
+
+                    return Task.CompletedTask;
+                }
+
+                // Обробка показань датчиків
                 MqttPayload? payload =
                     JsonSerializer.Deserialize<MqttPayload>(
                         json, JsonOptions);
@@ -125,6 +154,15 @@ namespace GrainStorageScada.Web.Services
             public string Unit { get; set; } = "";
 
             public DateTimeOffset MeasuredAtUtc { get; set; }
+        }
+
+        private class ActuatorPayload
+        {
+            public bool IsOn { get; set; }
+
+            public string Reason { get; set; } = "";
+
+            public DateTimeOffset ChangedAtUtc { get; set; }
         }
     }
 }

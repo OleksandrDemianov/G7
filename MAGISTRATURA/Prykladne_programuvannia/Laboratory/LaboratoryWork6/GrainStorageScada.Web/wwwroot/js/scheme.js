@@ -50,6 +50,64 @@
         }
     }
 
+
+    async function updateActuators() {
+        try {
+            const response = await fetch("/Scheme/Actuators");
+
+            if (response.redirected) {
+                window.location.reload();
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Помилка HTTP-запиту");
+            }
+
+            const actuators = await response.json();
+
+
+            const mechanisms = [
+                {
+                    topic: "grainstorage/1/actuators/aeration/state",
+                    elementId: "aeration-state"
+                },
+                {
+                    topic: "grainstorage/1/actuators/unloading/state",
+                    elementId: "unloading-state"
+                }
+            ];
+
+            for (const mechanism of mechanisms) {
+                const actuator = actuators.find(a =>
+                    a.topic === mechanism.topic
+                );
+
+                const element =
+                    document.getElementById(mechanism.elementId);
+
+                if (!element || !actuator) continue;
+
+                element.textContent = actuator.isOn
+                    ? "Увімкнено"
+                    : "Вимкнено";
+
+                element.style.backgroundColor = "transparent";
+                element.style.color = actuator.isOn
+                    ? "#50ff8a"
+                    : "white";
+            }
+
+
+        } catch (error) {
+            console.error("Помилка отримання стану вентилятора:", error);
+        }
+    }
+
     updateReadings();
+    updateActuators();
+
     setInterval(updateReadings, 2000);
+    setInterval(updateActuators, 2000);
 });
+

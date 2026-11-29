@@ -85,6 +85,7 @@ builder.Services.AddAuthorization(options =>
 
 // Реєстрація сервісів SCADA
 builder.Services.AddSingleton<LiveValuesCache>();
+builder.Services.AddSingleton<ActuatorStateCache>();
 builder.Services.AddSingleton<SchemeConfigService>();
 builder.Services.AddHostedService<MqttListener>();
 

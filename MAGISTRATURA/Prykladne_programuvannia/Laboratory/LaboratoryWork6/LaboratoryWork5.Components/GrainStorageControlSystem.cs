@@ -49,23 +49,44 @@ namespace LaboratoryWork5.Components
 
         public void AutomaticControl()
         {
-            if (!TemperatureSensor.IsTemperatureNormal() ||
-                !HumiditySensor.IsHumidityNormal())
-            {
-                AerationFan.TurnOn();
-            }
-            else
-            {
-                AerationFan.TurnOff();
-            }
-
+            // Пріоритетне аварійне блокування
             if (FireAlarmSystem.IsAlarmActive)
             {
                 LoadingConveyor.Stop();
                 UnloadingConveyor.Stop();
                 BucketElevator.Stop();
                 AerationFan.TurnOff();
+                return;
+            }
+
+            double temperature = TemperatureSensor.Temperature;
+            double humidity = HumiditySensor.Humidity;
+
+            // Вмикання вентилятора аерації
+            if (!AerationFan.IsOn &&
+                (temperature >= 30 || humidity >= 18))
+            {
+                AerationFan.TurnOn();
+            }
+            // Вимикання з урахуванням гістерезису
+            else if (AerationFan.IsOn &&
+                     temperature <= 22 && humidity <= 14)
+            {
+                AerationFan.TurnOff();
+            }
+
+            // Автоматичне керування розвантажувальним транспортером
+            double level = LevelSensor.Level;
+
+            if (!UnloadingConveyor.IsRunning && level >= 80)
+            {
+                UnloadingConveyor.Start();
+            }
+            else if (UnloadingConveyor.IsRunning && level <= 30)
+            {
+                UnloadingConveyor.Stop();
             }
         }
     }
 }
+

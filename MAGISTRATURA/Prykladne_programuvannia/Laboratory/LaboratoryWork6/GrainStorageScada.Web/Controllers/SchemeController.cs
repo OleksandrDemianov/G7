@@ -13,15 +13,18 @@ namespace GrainStorageScada.Web.Controllers
         private readonly LiveValuesCache _cache;
         private readonly ApplicationDbContext _db;
         private readonly SchemeConfigService _scheme;
+        private readonly ActuatorStateCache _actuatorCache;
 
         public SchemeController(
             LiveValuesCache cache,
             ApplicationDbContext db,
-            SchemeConfigService scheme)
+            SchemeConfigService scheme,
+             ActuatorStateCache actuatorCache)
         {
             _cache = cache;
             _db = db;
             _scheme = scheme;
+            _actuatorCache = actuatorCache;
         }
 
         public IActionResult Index()
@@ -33,6 +36,12 @@ namespace GrainStorageScada.Web.Controllers
         public IActionResult Readings()
         {
             return Json(_cache.GetAll());
+        }
+
+        [HttpGet]
+        public IActionResult Actuators()
+        {
+            return Json(_actuatorCache.GetAll());
         }
 
         [HttpGet]

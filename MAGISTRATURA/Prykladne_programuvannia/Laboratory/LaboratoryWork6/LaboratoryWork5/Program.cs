@@ -47,6 +47,9 @@ Console.WriteLine("Підключено до MQTT-брокера.");
 Console.WriteLine();
 
 // Цикл роботи симулятора
+bool? publishedFanState = null;
+bool? publishedConveyorState = null;
+
 for (int iteration = 1; iteration <= 10; iteration++)
 {
     Console.WriteLine($"Ітерація {iteration}");
@@ -62,7 +65,78 @@ for (int iteration = 1; iteration <= 10; iteration++)
         Math.Round(Random.Shared.NextDouble() * 100, 2));
 
     // Автоматичне керування системою
+
+    bool previousFanState = system.AerationFan.IsOn;
+
     system.AutomaticControl();
+
+    if (previousFanState != system.AerationFan.IsOn)
+    {
+        Console.WriteLine(
+            system.AerationFan.IsOn
+                ? "AerationFan turned on."
+                : "AerationFan turned off.");
+    }
+
+    if (publishedFanState != system.AerationFan.IsOn)
+    {
+        bool isOn = system.AerationFan.IsOn;
+
+        string reason = publishedFanState is null
+            ? "initial state"
+            : $"Temperature = {system.TemperatureSensor.Temperature:F2} C, " +
+              $"Humidity = {system.HumiditySensor.Humidity:F2} %";
+
+        string payload = JsonSerializer.Serialize(new
+        {
+            isOn,
+            reason,
+            changedAtUtc = DateTimeOffset.UtcNow
+        });
+
+        var message = new MqttApplicationMessageBuilder()
+            .WithTopic("grainstorage/1/actuators/aeration/state")
+            .WithPayload(payload)
+            .WithRetainFlag()
+            .Build();
+
+        await mqttClient.PublishAsync(message);
+
+        publishedFanState = isOn;
+
+        Console.WriteLine(
+            $"Published grainstorage/1/actuators/aeration/state -> {payload}");
+    }
+
+    // Публікація стану розвантажувального транспортера
+    if (publishedConveyorState != system.UnloadingConveyor.IsOn)
+    {
+        bool isOn = system.UnloadingConveyor.IsOn;
+
+        string reason = publishedConveyorState is null
+            ? "initial state"
+            : $"Grain level = {system.LevelSensor.Level:F2} %";
+
+        string conveyorPayload = JsonSerializer.Serialize(new
+        {
+            isOn,
+            reason,
+            changedAtUtc = DateTimeOffset.UtcNow
+        });
+
+        var conveyorMessage = new MqttApplicationMessageBuilder()
+            .WithTopic("grainstorage/1/actuators/unloading/state")
+            .WithPayload(conveyorPayload)
+            .WithRetainFlag()
+            .Build();
+
+        await mqttClient.PublishAsync(conveyorMessage);
+
+        publishedConveyorState = isOn;
+
+        Console.WriteLine(
+            $"Published grainstorage/1/actuators/unloading/state -> {conveyorPayload}");
+    }
 
     // Публікація показань усіх сенсорів
     foreach (var sensor in sensors)

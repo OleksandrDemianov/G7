@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using LaboratoryWork5.Components.Systems;
 
 namespace LaboratoryWork5.Components.Equipment
 {
-    public class AerationFan
+    public class AerationFan : IActuator
     {
         public bool IsOn { get; private set; }
 
@@ -23,5 +22,4 @@ namespace LaboratoryWork5.Components.Equipment
             return IsOn ? "Увімкнено" : "Вимкнено";
         }
     }
-}   
-
+}
