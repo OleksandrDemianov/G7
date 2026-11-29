@@ -85,4 +85,28 @@ body {
         font-weight: bold;
     }
 
+/* Анімація вентилятора аерації */
+
+#aeration-state.fan-running::before {
+    content: "✻";
+    position: absolute;
+    left: -24px;
+    top: -5px;
+    display: inline-block;
+    font-size: 20px;
+    color: #50ff8a;
+    animation: aeration-fan-spin 1s linear infinite;
+}
+
+@keyframes aeration-fan-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
 

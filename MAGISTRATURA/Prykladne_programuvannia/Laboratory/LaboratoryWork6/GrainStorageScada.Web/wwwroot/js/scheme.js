@@ -96,6 +96,12 @@
                 element.style.color = actuator.isOn
                     ? "#50ff8a"
                     : "white";
+                element.title = actuator.reason || "Причину перемикання не вказано";
+
+                if (mechanism.elementId === "aeration-state") {
+                    element.classList.toggle("fan-running", actuator.isOn);
+                }
+
             }
 
 
