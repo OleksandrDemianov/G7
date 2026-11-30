@@ -50,7 +50,7 @@ Console.WriteLine();
 bool? publishedFanState = null;
 bool? publishedConveyorState = null;
 
-for (int iteration = 1; iteration <= 10; iteration++)
+for (int iteration = 1; ; iteration++)
 {
     Console.WriteLine($"Ітерація {iteration}");
 
