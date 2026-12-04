@@ -1,0 +1,48 @@
+﻿@using GrainStorageScada.Web.Notifications
+@model IReadOnlyList<INotificationChannel>
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<h2>Канали сповіщень</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Message"]
+    </div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Канал</th>
+            <th>Стан</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var channel in Model)
+        {
+            <tr>
+                <td>@channel.Name</td>
+                <td>
+                    @if (channel.IsConfigured)
+                    {
+                        <span class="text-success">Налаштовано</span>
+                    }
+                    else
+                    {
+                        <span class="text-secondary">Не налаштовано</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<form method="post" asp-action="Test">
+    <button type="submit" class="btn btn-primary">
+        Надіслати тестове повідомлення
+    </button>
+</form>

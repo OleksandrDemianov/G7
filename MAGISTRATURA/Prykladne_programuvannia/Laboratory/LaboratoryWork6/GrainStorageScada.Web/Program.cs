@@ -4,15 +4,17 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using GrainStorageScada.Web.Security;
+using GrainStorageScada.Web.Notifications;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
-builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
+builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 {
@@ -50,7 +52,6 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 
 builder.Services.AddControllersWithViews();
 
-
 builder.Services.Configure<Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions>(options =>
 {
     options.Conventions.AllowAnonymousToAreaPage(
@@ -59,7 +60,6 @@ builder.Services.Configure<Microsoft.AspNetCore.Mvc.RazorPages.RazorPagesOptions
     options.Conventions.AllowAnonymousToAreaPage(
         "Identity", "/Account/Register");
 });
-
 
 builder.Services.AddAuthorization(options =>
 {
@@ -87,6 +87,19 @@ builder.Services.AddAuthorization(options =>
 builder.Services.AddSingleton<LiveValuesCache>();
 builder.Services.AddSingleton<ActuatorStateCache>();
 builder.Services.AddSingleton<SchemeConfigService>();
+
+// Реєстрація сервісів сповіщень — ЛР №13
+builder.Services.Configure<TelegramOptions>(
+    builder.Configuration.GetSection("Telegram"));
+
+builder.Services.AddHttpClient();
+
+builder.Services.AddSingleton<INotificationChannel, TelegramChannel>();
+builder.Services.AddSingleton<INotificationChannel, LogChannel>();
+
+builder.Services.AddSingleton<NotificationService>();
+builder.Services.AddSingleton<AlarmMonitor>();
+
 builder.Services.AddHostedService<MqttListener>();
 
 var app = builder.Build();
@@ -104,7 +117,7 @@ if (app.Environment.IsDevelopment())
 else
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    // The default HSTS value is 30 days.
     app.UseHsts();
 }
 
@@ -125,4 +138,3 @@ app.MapRazorPages()
    .WithStaticAssets();
 
 app.Run();
-

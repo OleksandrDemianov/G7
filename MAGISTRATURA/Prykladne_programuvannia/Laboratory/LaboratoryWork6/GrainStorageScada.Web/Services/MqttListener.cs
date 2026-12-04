@@ -1,7 +1,7 @@
-﻿
-using LaboratoryWork5.Components.Models;
+﻿using LaboratoryWork5.Components.Models;
 using System.Text.Json;
 using GrainStorageScada.Web.Models;
+using GrainStorageScada.Web.Notifications;
 using MQTTnet;
 
 namespace GrainStorageScada.Web.Services
@@ -13,17 +13,20 @@ namespace GrainStorageScada.Web.Services
 
         private readonly LiveValuesCache _cache;
         private readonly ActuatorStateCache _actuatorCache;
+        private readonly AlarmMonitor _alarms;
         private readonly IConfiguration _config;
         private readonly ILogger<MqttListener> _logger;
 
         public MqttListener(
             LiveValuesCache cache,
             ActuatorStateCache actuatorCache,
+            AlarmMonitor alarms,
             IConfiguration config,
             ILogger<MqttListener> logger)
         {
             _cache = cache;
             _actuatorCache = actuatorCache;
+            _alarms = alarms;
             _config = config;
             _logger = logger;
         }
@@ -89,7 +92,7 @@ namespace GrainStorageScada.Web.Services
             }
         }
 
-        private Task OnMessageReceivedAsync(
+        private async Task OnMessageReceivedAsync(
             MqttApplicationMessageReceivedEventArgs e)
         {
             try
@@ -117,7 +120,7 @@ namespace GrainStorageScada.Web.Services
                         });
                     }
 
-                    return Task.CompletedTask;
+                    return;
                 }
 
                 // Обробка показань датчиків
@@ -136,6 +139,9 @@ namespace GrainStorageScada.Web.Services
                     };
 
                     _cache.Update(reading);
+
+                    // Перевірка аварійного стану
+                    await _alarms.CheckAsync(reading);
                 }
             }
             catch (Exception ex)
@@ -143,8 +149,6 @@ namespace GrainStorageScada.Web.Services
                 _logger.LogWarning(
                     ex, "Помилка обробки MQTT-повідомлення");
             }
-
-            return Task.CompletedTask;
         }
 
         private class MqttPayload
