@@ -1,0 +1,774 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="768" viewBox="0 0 1390 768" preserveAspectRatio="none" role="img" aria-labelledby="diagram-title diagram-desc">
+	<title id="diagram-title"></title><desc id="diagram-desc">Макет операторського екрана. Дані та команди не підключені.</desc><defs>
+<linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#d3d8d9"/><stop offset="0.08" stop-color="#b9c2c5"/><stop offset="0.29" stop-color="#a0abad"/><stop offset="0.6" stop-color="#79878c"/><stop offset="0.91" stop-color="#626e73"/><stop offset="1" stop-color="#4b575d"/></linearGradient>
+<linearGradient id="shell" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#657278"/><stop offset="0.055" stop-color="#79878b"/><stop offset="0.21" stop-color="#9da9ac"/><stop offset="0.4" stop-color="#c0c8c9"/><stop offset="0.51" stop-color="#c8d0d0"/><stop offset="0.66" stop-color="#a9b5b7"/><stop offset="0.84" stop-color="#849196"/><stop offset="0.96" stop-color="#616e74"/><stop offset="1" stop-color="#4e5b61"/></linearGradient>
+<linearGradient id="motor" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#aeb9bd"/><stop offset="0.13" stop-color="#87969c"/><stop offset="0.38" stop-color="#75858c"/><stop offset="0.72" stop-color="#53656e"/><stop offset="1" stop-color="#35474f"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#536066" stroke-width="0.5" opacity="0.16"/></pattern>
+<linearGradient id="hopper-metal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#79878b"/><stop offset="0.12" stop-color="#abb7b9"/><stop offset="0.4" stop-color="#c3cbcc"/><stop offset="0.62" stop-color="#a0acae"/><stop offset="0.86" stop-color="#7d8a8f"/><stop offset="1" stop-color="#58666d"/></linearGradient><linearGradient id="roof-metal" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#c8d0d1"/><stop offset="0.1" stop-color="#bac5c7"/><stop offset="0.5" stop-color="#929fa3"/><stop offset="0.86" stop-color="#69777c"/><stop offset="1" stop-color="#536168"/></linearGradient><linearGradient id="surface" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#242c31"/><stop offset="1" stop-color="#1e252a"/></linearGradient><linearGradient id="header-surface" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#1b2227"/><stop offset="1" stop-color="#141a1f"/></linearGradient><linearGradient id="screen-surface" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#2b3439"/><stop offset="1" stop-color="#252d32"/></linearGradient><linearGradient id="readout" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#141c21"/><stop offset="0.5" stop-color="#182126"/><stop offset="1" stop-color="#1c252a"/></linearGradient><linearGradient id="status-surface" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#242e34"/><stop offset="1" stop-color="#1a2328"/></linearGradient><linearGradient id="instrument-surface" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#273137"/><stop offset="1" stop-color="#1d272d"/></linearGradient></defs><style>svg{font-family:Arial,'DejaVu Sans',sans-serif}.running{filter:none}.running .state-fill{fill:#31945c}.alarm .state-fill{fill:#c94b49}</style>
+<rect x="0" y="0" width="1390" height="768" rx="0" fill="url(#surface)" stroke="none"/>
+<rect x="0" y="0" width="1390" height="70" rx="0" fill="url(#header-surface)" stroke="none"/>
+<rect x="0" y="69" width="1390" height="1" rx="0" fill="#49565c" stroke="none"/>
+<text x="24" y="41" font-size="23" fill="#f5f7f7" text-anchor="start" font-weight="700" letter-spacing=".6">МНЕМОСХЕМА</text>
+	<text x="695" y="41" font-size="18" fill="#b3bfc3" text-anchor="middle" font-weight="600">Автоматизована система зберігання зерна</text>
+<rect x="1080" y="19" width="285" height="32" rx="3" fill="url(#status-surface)" stroke="#627176"/>
+	<circle id="connection-indicator" cx="1096" cy="35" r="5" fill="#909da1" stroke="#a6b0b7"/>
+	<text id="connection-status" x="1110" y="40" font-size="13" fill="#d7dfe0" text-anchor="start" font-weight="600">ДАНІ НЕ ПІДКЛЮЧЕНО</text>
+<rect x="20" y="86" width="1350" height="625" rx="3" fill="url(#screen-surface)" stroke="#4f5f65"/>
+<rect x="21" y="125" width="1348" height="585" rx="0" fill="url(#grid)" stroke="none"/>
+	<text x="252.5" y="112" font-size="13" fill="#b7c3c5" text-anchor="middle" font-weight="600" letter-spacing=".35">01  ПРИЙМАННЯ / ЗАВАНТАЖЕННЯ</text>
+<text x="767.5" y="112" font-size="13" fill="#b7c3c5" text-anchor="middle" font-weight="600" letter-spacing=".35">02  ЗБЕРІГАННЯ / АСПІРАЦІЯ</text>
+	<text x="1233.5" y="112" font-size="13" fill="#b7c3c5" text-anchor="middle" font-weight="600" letter-spacing=".35">03  ВИВАНТАЖЕННЯ</text>
+
+	<!-- Пожежний сповіщувач зони 01 -->
+	<g id="fire-detector-1" transform="translate(385 96)"
+	   stroke="#909da1" stroke-width="1.5">
+		<rect width="20" height="20" fill="none"/>
+		<path d="M10 3 V14"/>
+		<circle cx="10" cy="14" r="3" fill="#909da1"/>
+	</g>
+
+	<!-- Пожежний сповіщувач зони 02 -->
+	<g id="fire-detector-2" transform="translate(880 96)"
+	   stroke="#909da1" stroke-width="1.5">
+		<rect width="20" height="20" fill="none"/>
+		<path d="M10 3 V14"/>
+		<circle cx="10" cy="14" r="3" fill="#909da1"/>
+	</g>
+
+	<!-- Пожежний сповіщувач зони 03 -->
+	<g id="fire-detector-3" transform="translate(1315 96)"
+	   stroke="#909da1" stroke-width="1.5">
+		<rect width="20" height="20" fill="none"/>
+		<path d="M10 3 V14"/>
+		<circle cx="10" cy="14" r="3" fill="#909da1"/>
+	</g>
+	
+<path d="M485 127 V694" fill="none" stroke="#59666a" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 6"/>
+	<path d="M1097 127 V694" fill="none" stroke="#59666a" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 6"/>
+	<path d="M115 356 V468" fill="none" stroke="#161e22" stroke-width="14" stroke-linejoin="round"/>
+	<path d="M115 356 V468" fill="none" stroke="#a0a69a" stroke-width="9" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна з приймального бункера -->
+	<path id="grain-flow-intake"
+		  d="M115 356 V468"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+	<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(115 406) rotate(90)"/>
+	<path d="M246 386 V402" fill="none" stroke="#161e22" stroke-width="14" stroke-linejoin="round"/>
+	<path d="M246 386 V402" fill="none" stroke="#a0a69a" stroke-width="9" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна від транспортера 1 до дозатора -->
+	<path id="grain-flow-doser-inlet"
+		  d="M246 386 V402"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+	<path d="M246 465 V495 H276" fill="none" stroke="#161e22" stroke-width="14" stroke-linejoin="round"/>
+	<path d="M246 465 V495 H276" fill="none" stroke="#a0a69a" stroke-width="9" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна від дозатора до завантажувального транспортера -->
+	<path id="grain-flow-doser-outlet"
+		  d="M246 465 V495 H276"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+	<path d="M450 244 V173 H750 V228" fill="none" stroke="#161e22" stroke-width="14" stroke-linejoin="round"/>
+	<path d="M450 244 V173 H750 V228" fill="none" stroke="#a0a69a" stroke-width="9" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна від норії до силосу -->
+	<path id="grain-flow-loading"
+		  d="M450 244 V173 H750 V228"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+	<path d="M750 525 V553" fill="none" stroke="#161e22" stroke-width="14" stroke-linejoin="round"/>
+	<path d="M750 525 V553" fill="none" stroke="#a0a69a" stroke-width="9" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна над засувкою розвантаження -->
+	<path id="grain-flow-unloading-upper"
+		  d="M750 525 V553"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+	<path d="M1296 426 V519" fill="none" stroke="#161e22" stroke-width="14" stroke-linejoin="round"/>
+	<path d="M1296 426 V519" fill="none" stroke="#a0a69a" stroke-width="9" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна під час видачі -->
+	<path id="grain-flow-dispatch"
+		  d="M1296 426 V519"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(590 173) rotate(0)"/>
+<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(750 209) rotate(90)"/>
+<text x="115" y="207" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Приймальний бункер</text>
+<g id="intake-hopper">
+<path d="M51 277 H179 L160 320 L132 356 H98 L70 320 Z" fill="url(#hopper-metal)" stroke="#aebbbd" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M51 277 H179 L170 286 H60 Z" fill="#d2d8d9" stroke="#aebbbd" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M68 300 H163 M78 318 H153" fill="none" stroke="#64757b" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+	<circle cx="115" cy="312" r="11" fill="#212529" stroke="#819298"/>
+	<text x="115" y="312" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">01</text>
+	<text x="115" y="226" font-size="12" fill="#c2ccce" text-anchor="middle" font-weight="400">Рівень бункера</text>
+<rect x="38" y="234" width="154" height="31" rx="2" fill="url(#readout)" stroke="#64757b"/>
+<text x="50" y="256" font-size="19" fill="#f2f5f5" text-anchor="start" font-weight="600" id="intake-level-value">—</text>
+<text x="182" y="255" font-size="12" fill="#b5c2c6" text-anchor="end" font-weight="400">%</text>
+	<g id="light-intake" transform="translate(-15 12)">
+<circle cx="48" cy="265" r="5" fill="#77858a" stroke="#abb5bc"/>
+<path d="M39 265 h-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M57 265 h4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M48 256 v-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<g id="conveyor-1">
+<g transform="translate(80 468) rotate(-26.288262124900232)">
+<rect x="0" y="-14" width="185.14858897652988" height="28" rx="5" fill="url(#steel)" stroke="#b6c1c3"/>
+<rect x="0" y="-8" width="185.14858897652988" height="16" rx="3" fill="#333e43" stroke="#79868e"/>
+<path id="conveyor-1-belt"
+      d="M0 0 H185.14858897652988"
+      fill="none"
+      stroke="#859398"
+      stroke-width="12"
+      stroke-dasharray="1 23"
+      stroke-dashoffset="5"/>
+<circle cx="0" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+<circle cx="0" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+<circle cx="185.14858897652988" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+<circle cx="185.14858897652988" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+<path d="M12 17 H173.14858897652988" fill="none" stroke="#7a8891" stroke-width="2" stroke-linejoin="round"/>
+<path d="M25 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+<path d="M100 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(92.57429448826494 0) rotate(0)"/>
+</g>
+</g>
+	<circle cx="80" cy="468" r="11" fill="#212529" stroke="#819298"/>
+	<text x="80" y="468" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">02</text>	
+<g id="motor-conveyor-1">
+<rect x="67" y="484" width="26" height="24" rx="4" fill="url(#motor)" stroke="#92a0a8"/>
+<path d="M72 488 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M76 488 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M80 488 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M84 488 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M88 488 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<rect x="93" y="490" width="5" height="12" rx="1" fill="#8a999e" stroke="#9eafb3"/>
+<rect x="65" y="508" width="30" height="4" rx="0" fill="#65777d" stroke="#929fa7"/>
+</g>
+	<text x="163" y="516" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Транспортер 1</text>
+	<rect x="97" y="526" width="132" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="109" cy="538.5" r="4" fill="#909da1" stroke="#a6b0b7" id="conveyor-1-state-lamp"/>
+	<text x="167.0" y="543" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="conveyor-1-state">—</text>
+	<text x="163" y="567" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="conveyor-1-mode">Режим: —</text>
+	<g id="doser">
+		<!-- Корпус дозатора -->
+		<path d="M217 402 H275 L269 438 L257 456 H235 L223 438 Z"
+			  fill="url(#hopper-metal)"
+			  stroke="#aebbbd"
+			  stroke-width="1.5"
+			  stroke-linejoin="round"/>
+
+		<!-- Корпус регулювальної засувки -->
+		<rect x="235" y="449" width="22" height="22"
+			  rx="1" fill="#303e44"
+			  stroke="#b6c1c3" stroke-width="1.5"/>
+
+		<!-- Привід засувки дозатора -->
+		<rect x="263" y="454" width="12" height="12"
+			  rx="2" fill="url(#motor)"
+			  stroke="#a3afb6"/>
+
+		<!-- З'єднання приводу із засувкою -->
+		<line x1="257" y1="460" x2="263" y2="460"
+			  stroke="#aebbbd" stroke-width="3"/>
+
+		<!-- Рухомий елемент засувки -->
+		<line id="doser-gate-handle"
+			  x1="246" y1="452"
+			  x2="246" y2="468"
+			  stroke="#d7dfe0"
+			  stroke-width="3"
+			  stroke-linecap="round"
+			  transform="rotate(90 246 460)"/>
+
+		<circle cx="246" cy="460" r="2"
+				fill="#9dabb2"/>
+	</g>
+	<circle cx="246" cy="427" r="11" fill="#212529" stroke="#819298"/>
+	<text x="246" y="427" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">03</text>
+	<g id="motor-doser" display="none">
+<rect x="265" y="436" width="26" height="24" rx="4" fill="url(#motor)" stroke="#92a0a8"/>
+<path d="M270 440 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M274 440 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M278 440 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M282 440 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M286 440 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<rect x="291" y="442" width="5" height="12" rx="1" fill="#8a999e" stroke="#9eafb3"/>
+<rect x="263" y="460" width="30" height="4" rx="0" fill="#65777d" stroke="#929fa7"/>
+</g>
+	<text x="252.5" y="310" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Дозатор</text>
+	<rect x="205" y="319" width="95" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="217" cy="331.5" r="4" fill="#909da1" stroke="#a6b0b7" id="doser-state-lamp"/>
+	<text x="256.5" y="336" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="doser-state">—</text>
+	<text x="252.5" y="360" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="doser-mode">Режим: —</text>
+	<g id="loading-conveyor">
+		<g transform="translate(276 495)">
+			<rect x="0" y="-14" width="144" height="28" rx="5" fill="url(#steel)" stroke="#b6c1c3"/>
+			<rect x="0" y="-8" width="144" height="16" rx="3" fill="#333e43" stroke="#79868e"/>
+
+			<!-- Рухома стрічка завантажувального транспортера -->
+			<path id="loading-conveyor-belt"
+				  d="M0 0 H144"
+				  fill="none"
+				  stroke="#859398"
+				  stroke-width="12"
+				  stroke-dasharray="1 23"
+				  stroke-dashoffset="5"/>
+
+			<circle cx="0" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+			<circle cx="0" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+
+			<circle cx="144" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+			<circle cx="144" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+
+			<path d="M12 17 H132" fill="none" stroke="#7a8891" stroke-width="2" stroke-linejoin="round"/>
+
+			<path d="M40 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+			<path d="M100 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+
+			<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(72 0)"/>
+		</g>
+	</g>
+	<circle cx="276" cy="495" r="11" fill="#212529" stroke="#819298"/>
+	<text x="276" y="495" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">04</text>
+<g id="motor-loading-conveyor">
+<rect x="263" y="514" width="26" height="24" rx="4" fill="url(#motor)" stroke="#92a0a8"/>
+<path d="M268 518 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M272 518 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M276 518 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M280 518 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M284 518 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<rect x="289" y="520" width="5" height="12" rx="1" fill="#8a999e" stroke="#9eafb3"/>
+<rect x="261" y="538" width="30" height="4" rx="0" fill="#65777d" stroke="#929fa7"/>
+</g>
+	<text x="348" y="561" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Завантажувальний транспортер</text>
+	<rect x="273" y="571" width="150" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="285" cy="583.5" r="4" fill="#909da1" stroke="#a6b0b7" id="loading-conveyor-state-lamp"/>
+	<text x="352.0" y="588" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="loading-conveyor-state">—</text>
+	<text x="348" y="608" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="loading-conveyor-mode">Режим: —</text>
+	<text x="360" y="151" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Норія</text>
+	<g id="bucket-elevator">
+		<rect x="426" y="166" width="48" height="354" rx="4" fill="url(#steel)" stroke="#a9b4bb"/>
+		<rect x="436" y="191" width="28" height="303" rx="2" fill="#374247" stroke="#8c9aa3"/>
+
+		<circle cx="450" cy="185" r="15" fill="url(#steel)" stroke="#aab5bd"/>
+		<circle cx="450" cy="501" r="15" fill="url(#steel)" stroke="#aab5bd"/>
+
+		<!-- Обмеження області руху ковшів -->
+		<clipPath id="noria-buckets-clip">
+			<rect x="436" y="210" width="28" height="284"/>
+		</clipPath>
+
+		<!-- Рухомі ковші норії -->
+		<g clip-path="url(#noria-buckets-clip)">
+			<g id="noria-buckets"
+			   fill="#78898f"
+			   stroke="#91a0a9"
+			   stroke-width="0.7"
+			   stroke-linejoin="round">
+
+				<path d="M440 220 h20 l-4 8 h-12 Z"/>
+				<path d="M440 245 h20 l-4 8 h-12 Z"/>
+				<path d="M440 270 h20 l-4 8 h-12 Z"/>
+				<path d="M440 295 h20 l-4 8 h-12 Z"/>
+				<path d="M440 320 h20 l-4 8 h-12 Z"/>
+				<path d="M440 345 h20 l-4 8 h-12 Z"/>
+				<path d="M440 370 h20 l-4 8 h-12 Z"/>
+				<path d="M440 395 h20 l-4 8 h-12 Z"/>
+				<path d="M440 420 h20 l-4 8 h-12 Z"/>
+				<path d="M440 445 h20 l-4 8 h-12 Z"/>
+				<path d="M440 470 h20 l-4 8 h-12 Z"/>
+				<path d="M440 495 h20 l-4 8 h-12 Z"/>
+
+			</g>
+		</g>
+
+		<path d="M427 210 H473" fill="none" stroke="#aab5bc" stroke-width="1" stroke-linejoin="round"/>
+		<path d="M427 288 H473" fill="none" stroke="#aab5bc" stroke-width="1" stroke-linejoin="round"/>
+		<path d="M427 366 H473" fill="none" stroke="#aab5bc" stroke-width="1" stroke-linejoin="round"/>
+		<path d="M427 444 H473" fill="none" stroke="#aab5bc" stroke-width="1" stroke-linejoin="round"/>
+	</g>
+	<circle cx="450" cy="185" r="11" fill="#212529" stroke="#819298"/>
+	<text x="450" y="185" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">05</text>
+<g id="motor-noria">
+<rect x="472" y="173" width="26" height="24" rx="4" fill="url(#motor)" stroke="#92a0a8"/>
+<path d="M477 177 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M481 177 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M485 177 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M489 177 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M493 177 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<rect x="498" y="179" width="5" height="12" rx="1" fill="#8a999e" stroke="#9eafb3"/>
+<rect x="470" y="197" width="30" height="4" rx="0" fill="#65777d" stroke="#929fa7"/>
+</g>
+	<rect x="312.5" y="163" width="95" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="324.5" cy="175.5" r="4" fill="#909da1" stroke="#a6b0b7" id="noria-state-lamp"/>
+	<text x="364" y="180" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="noria-state">—</text>
+	<text x="360" y="204" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="noria-mode">Режим: —</text>
+	<g id="light-noria" display="none">
+<circle cx="480" cy="225" r="5" fill="#77858a" stroke="#abb5bc"/>
+<path d="M471 225 h-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M489 225 h4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M480 216 v-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+</g>
+	<text x="845" y="151" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Засувка завантаження</text>
+<rect x="775" y="163" width="140" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+<circle cx="787" cy="175.5" r="4" fill="#909da1" stroke="#a6b0b7" id="loading-gate-state-lamp"/>
+<text x="849.0" y="180" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="loading-gate-state">—</text>
+	<text x="845" y="204" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="loading-gate-mode">Режим: —</text>
+	
+	<!-- Засувка завантаження -->
+	<g id="loading-gate">
+		<rect x="737" y="186" width="26" height="26"
+			  rx="1" fill="#303e44"
+			  stroke="#b6c1c3" stroke-width="1.5"/>
+
+		<rect x="719" y="192" width="13" height="14"
+			  rx="2" fill="url(#motor)"
+			  stroke="#a3afb6"/>
+
+		<line x1="732" y1="199" x2="737" y2="199"
+			  stroke="#aebbbd" stroke-width="3"/>
+
+		<line id="loading-gate-handle"
+			  x1="750" y1="189"
+			  x2="750" y2="209"
+			  stroke="#d7dfe0"
+			  stroke-width="4"
+			  stroke-linecap="round"
+			  transform="rotate(90 750 199)"/>
+
+		<circle cx="750" cy="199" r="2.5"
+				fill="#9dabb2"/>
+	</g>
+	<circle cx="725.5" cy="199" r="11" fill="#212529" stroke="#819298"/>
+	<text x="725.5" y="199" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">06</text>
+<g id="silo-m1">
+<path d="M611 298 L750 228 L889 298 Z" fill="url(#roof-metal)" stroke="#adbbbe" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M750 228 L634 298" fill="none" stroke="#58686e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M750 228 L671 298" fill="none" stroke="#58686e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M750 228 L710 298" fill="none" stroke="#58686e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M750 228 L790 298" fill="none" stroke="#58686e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M750 228 L830 298" fill="none" stroke="#58686e" stroke-width="1" stroke-linejoin="round"/>
+<path d="M750 228 L867 298" fill="none" stroke="#58686e" stroke-width="1" stroke-linejoin="round"/>
+	<rect x="611" y="298" width="278" height="225" rx="0" fill="url(#shell)" stroke="#aebbbd"/>
+
+	<!-- Візуалізація рівня заповнення силосу зерном -->
+	<rect id="silo-grain-fill"
+		  x="612"
+		  y="522"
+		  width="276"
+		  height="0"
+		  fill="#c6aa70"
+		  opacity="0.85"/>
+	
+<path d="M612 307 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 317 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 327 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 337 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 347 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 357 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 367 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 377 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 387 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 397 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 407 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 417 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 427 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 437 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 447 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 457 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 467 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 477 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 487 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 497 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 507 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M612 517 H888" fill="none" stroke="#e1e6e5" stroke-width="0.65" stroke-linejoin="round" opacity=".42"/>
+<path d="M623 300 V522" fill="none" stroke="#53656c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M650 300 V522" fill="none" stroke="#53656c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M850 300 V522" fill="none" stroke="#53656c" stroke-width="2" stroke-linejoin="round"/>
+<path d="M877 300 V522" fill="none" stroke="#53656c" stroke-width="2" stroke-linejoin="round"/>
+<rect x="603" y="523" width="294" height="10" rx="1" fill="url(#steel)" stroke="#9eafb3"/>
+<rect x="659" y="328" width="182" height="183" rx="3" fill="url(#instrument-surface)" stroke="#819298"/>
+</g>
+<text x="750" y="279" font-size="17" fill="#f1f3f4" text-anchor="middle" font-weight="700">СИЛОС</text>
+
+<text x="672" y="347" font-size="12" fill="#c2ccce" text-anchor="start" font-weight="400">Температура зерна</text>
+<rect x="672" y="355" width="154" height="31" rx="2" fill="url(#readout)" stroke="#64757b"/>
+<text x="684" y="377" font-size="19" fill="#f2f5f5" text-anchor="start" font-weight="600" id="temperature-value">—</text>
+<text x="816" y="376" font-size="12" fill="#b5c2c6" text-anchor="end" font-weight="400">°C</text>
+<text x="672" y="409" font-size="12" fill="#c2ccce" text-anchor="start" font-weight="400">Вологість зерна</text>
+<rect x="672" y="417" width="154" height="31" rx="2" fill="url(#readout)" stroke="#64757b"/>
+<text x="684" y="439" font-size="19" fill="#f2f5f5" text-anchor="start" font-weight="600" id="humidity-value">—</text>
+<text x="816" y="438" font-size="12" fill="#b5c2c6" text-anchor="end" font-weight="400">%</text>
+<text x="672" y="471" font-size="12" fill="#c2ccce" text-anchor="start" font-weight="400">Рівень заповнення</text>
+<rect x="672" y="479" width="154" height="31" rx="2" fill="url(#readout)" stroke="#64757b"/>
+<text x="684" y="501" font-size="19" fill="#f2f5f5" text-anchor="start" font-weight="600" id="level-value">—</text>
+<text x="816" y="500" font-size="12" fill="#b5c2c6" text-anchor="end" font-weight="400">%</text>
+	<circle cx="859" cy="305" r="5" fill="#76838b" stroke="#819298" id="upper-level-lamp"/>
+	<text x="868" y="309" font-size="10" fill="#eef1f2" text-anchor="start" font-weight="400">ВР</text>
+	<circle cx="859" cy="517" r="5" fill="#76838b" stroke="#819298" id="lower-level-lamp"/>
+	<text x="868" y="521" font-size="10" fill="#eef1f2" text-anchor="start" font-weight="400">НР</text>
+	<g id="light-silo" display="none">
+<circle cx="902" cy="312" r="5" fill="#77858a" stroke="#abb5bc"/>
+<path d="M893 312 h-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M911 312 h4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M902 303 v-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+</g>
+	<text x="555" y="365" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Аерація</text>
+<path d="M580 453 H611" fill="none" stroke="#161e22" stroke-width="11" stroke-linejoin="round"/>
+	<path id="aeration-airflow" d="M580 453 H611" fill="none" stroke="#819da9" stroke-width="6" stroke-linejoin="round" stroke-dasharray="11 5"/>
+	<g id="aeration-fan">
+		<circle cx="555" cy="453" r="28" fill="url(#steel)" stroke="#adbbbe"/>
+		<circle cx="555" cy="453" r="22" fill="#344249" stroke="#82939e"/>
+
+		<g id="aeration-blades">
+			<path d="M555 453 Q534 435 550 433 Q565 431 555 453" fill="#b5c0c2" stroke="#c0c9ce" stroke-width="0.7" stroke-linejoin="round" transform="rotate(0 555 453)"/>
+			<path d="M555 453 Q534 435 550 433 Q565 431 555 453" fill="#b5c0c2" stroke="#c0c9ce" stroke-width="0.7" stroke-linejoin="round" transform="rotate(120 555 453)"/>
+			<path d="M555 453 Q534 435 550 433 Q565 431 555 453" fill="#b5c0c2" stroke="#c0c9ce" stroke-width="0.7" stroke-linejoin="round" transform="rotate(240 555 453)"/>
+		</g>
+
+		<circle cx="555" cy="453" r="5" fill="#65737d" stroke="#819298"/>
+	</g>
+	<circle cx="514" cy="453" r="11" fill="#212529" stroke="#819298"/>
+	<text x="514" y="453" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">08</text>
+	<rect x="501" y="375" width="108" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="513" cy="387.5" r="4" fill="#909da1" stroke="#a6b0b7" id="aeration-state-lamp"/>
+	<text x="559.0" y="392" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="aeration-state">—</text>
+	<text x="555" y="416" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="aeration-mode">Режим: —</text>
+	<text x="958.5" y="219" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Аспірація</text>
+	<path d="M843 269 H906 V334 H920" fill="none" stroke="#161e22" stroke-width="11" stroke-linejoin="round"/>
+	<path id="aspiration-air-inlet" d="M843 269 H906 V334 H920" fill="none" stroke="#819da9" stroke-width="6" stroke-linejoin="round" stroke-dasharray="11 5"/>
+	<path d="M958 313 V288 H1025 V307" fill="none" stroke="#161e22" stroke-width="11" stroke-linejoin="round"/>
+	<path id="aspiration-air-outlet" d="M958 313 V288 H1025 V307" fill="none" stroke="#819da9" stroke-width="6" stroke-linejoin="round" stroke-dasharray="11 5"/>
+	<!-- Напрямок руху запиленого повітря -->
+	<path d="M-6 -5 L1 0 -6 5"
+		  fill="none" stroke="#e1dec7"
+		  stroke-width="1.8" stroke-linejoin="round"
+		  transform="translate(874 269)"/>
+
+	<!-- Напрямок руху очищеного повітря -->
+	<path d="M-6 -5 L1 0 -6 5"
+		  fill="none" stroke="#e1dec7"
+		  stroke-width="1.8" stroke-linejoin="round"
+		  transform="translate(992 288)"/>
+	<g id="aspiration-separator" transform="translate(-18 0)">
+		<rect x="938" y="313" width="77" height="76" rx="0"
+			  fill="url(#shell)" stroke="#aebbbd"/>
+
+		<path d="M938 389 H1015 L990 431 V454 H963 V431 Z"
+			  fill="url(#hopper-metal)" stroke="#aebbbd"
+			  stroke-width="1.5" stroke-linejoin="round"/>
+
+		<path d="M939 326 H1014" fill="none" stroke="#b4bfc6"
+			  stroke-width="1" stroke-linejoin="round"/>
+		<path d="M939 349 H1014" fill="none" stroke="#b4bfc6"
+			  stroke-width="1" stroke-linejoin="round"/>
+		<path d="M939 372 H1014" fill="none" stroke="#b4bfc6"
+			  stroke-width="1" stroke-linejoin="round"/>
+
+		<!-- Патрубок до пылесборника -->
+		<rect x="969" y="454" width="15" height="12" rx="1"
+			  fill="#aebbbd" stroke="#96a5ad"/>
+
+		<!-- Герметичный пылесборник -->
+		<rect x="959" y="466" width="35" height="24" rx="2"
+			  fill="url(#steel)" stroke="#aebbbd"/>
+
+		<rect x="962" y="470" width="29" height="16" rx="1.5"
+			  fill="#48565c" stroke="#91a0a9"/>
+
+		<path d="M959 466 H994" fill="none" stroke="#d7dfe0"
+			  stroke-width="1" stroke-linejoin="round"/>
+
+		<rect x="954" y="473" width="5" height="10" rx="1"
+			  fill="#8a999e" stroke="#aebbbd"/>
+
+		<rect x="994" y="473" width="5" height="10" rx="1"
+			  fill="#8a999e" stroke="#aebbbd"/>
+	</g>
+	
+	<!-- Сигналізатор граничного рівня пилу -->
+	<g id="light-dust-collector" transform="translate(-6 0)">
+		<circle id="dust-level-lamp"
+				cx="1002" cy="466" r="5"
+				fill="#77858a" stroke="#abb5bc"/>
+
+		<path d="M993 466 h-4"
+			  fill="none" stroke="#8c9aa3" stroke-width="1"/>
+
+		<path d="M1011 466 h4"
+			  fill="none" stroke="#8c9aa3" stroke-width="1"/>
+
+		<path d="M1002 457 v-4"
+			  fill="none" stroke="#8c9aa3" stroke-width="1"/>
+	</g>
+	<!-- Вентилятор аспірації -->
+	<g id="aspiration-fan">
+		<g transform="translate(1027 311) scale(0.75) translate(-555 -453)">
+
+			<!-- Корпус вентилятора -->
+			<circle cx="555" cy="453" r="28"
+					fill="url(#steel)" stroke="#adbbbe"/>
+
+			<circle cx="555" cy="453" r="22"
+					fill="#344249" stroke="#82939e"/>
+
+			<!-- Лопаті вентилятора -->
+			<g id="aspiration-blades">
+
+				<path d="M555 453 Q534 435 550 433 Q565 431 555 453"
+					  fill="#b5c0c2" stroke="#c0c9ce"
+					  stroke-width="0.7" stroke-linejoin="round"
+					  transform="rotate(0 555 453)"/>
+
+				<path d="M555 453 Q534 435 550 433 Q565 431 555 453"
+					  fill="#b5c0c2" stroke="#c0c9ce"
+					  stroke-width="0.7" stroke-linejoin="round"
+					  transform="rotate(120 555 453)"/>
+
+				<path d="M555 453 Q534 435 550 433 Q565 431 555 453"
+					  fill="#b5c0c2" stroke="#c0c9ce"
+					  stroke-width="0.7" stroke-linejoin="round"
+					  transform="rotate(240 555 453)"/>
+
+			</g>
+
+			<!-- Вісь вентилятора -->
+			<circle cx="555" cy="453" r="5"
+					fill="#65737d" stroke="#819298"/>
+
+		</g>
+	</g>
+	<circle cx="958.5" cy="351" r="11" fill="#212529" stroke="#819298"/>
+	<text x="958.5" y="351" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">07</text>
+	<!-- Індикація стану аспірації -->
+	<rect x="897" y="227" width="123" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="909" cy="240" r="4" fill="#909da1" stroke="#a6b0b7" id="aspiration-state-lamp"/>
+	<text x="958.5" y="244" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="aspiration-state">—</text>
+	<text x="958.5" y="268" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="aspiration-mode">Режим: —</text>
+	<g id="light-aspiration" display="none">
+<circle cx="1032" cy="391" r="5" fill="#77858a" stroke="#abb5bc"/>
+<path d="M1023 391 h-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1041 391 h4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1032 382 v-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+</g>
+	<g id="light-unloading" display="none">
+<circle cx="681" cy="550" r="5" fill="#77858a" stroke="#abb5bc"/>
+<path d="M672 550 h-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M690 550 h4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M681 541 v-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+</g>
+	<g id="unloading-gate">
+		<rect x="737" y="540" width="26" height="26"
+			  rx="1" fill="#303e44"
+			  stroke="#b6c1c3" stroke-width="1.5"/>
+
+		<rect x="719" y="546" width="13" height="14"
+			  rx="2" fill="url(#motor)"
+			  stroke="#a3afb6"/>
+
+		<line x1="732" y1="553" x2="737" y2="553"
+			  stroke="#aebbbd" stroke-width="3"/>
+
+		<line id="unloading-gate-handle"
+			  x1="750" y1="543"
+			  x2="750" y2="563"
+			  stroke="#d7dfe0"
+			  stroke-width="4"
+			  stroke-linecap="round"
+			  transform="rotate(90 750 553)"/>
+
+		<circle cx="750" cy="553" r="2.5"
+				fill="#9dabb2"/>
+	</g>
+	<circle cx="725.5" cy="553" r="11" fill="#212529" stroke="#819298"/>
+	<text x="725.5" y="553" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">09</text>
+	<text x="620" y="561" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Засувка розвантаження</text>
+	<rect x="549" y="571" width="142" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="561" cy="583.5" r="4" fill="#909da1" stroke="#a6b0b7" id="unloading-gate-state-lamp"/>
+	<text x="624" y="588" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="unloading-gate-state">—</text>
+	<text x="620" y="608" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="unloading-gate-mode">Режим: —</text>
+<g id="unloading-conveyor">
+<g transform="translate(726 607) rotate(0.0)">
+<rect x="0" y="-14" width="356.0" height="28" rx="5" fill="url(#steel)" stroke="#b6c1c3"/>
+<rect x="0" y="-8" width="356.0" height="16" rx="3" fill="#333e43" stroke="#79868e"/>
+	<path id="unloading-belt" d="M0 0 H356" fill="none" stroke="#859398" stroke-width="12" stroke-dasharray="1 23" stroke-dashoffset="5"/>
+<circle cx="0" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+<circle cx="0" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+<circle cx="356.0" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+<circle cx="356.0" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+<path d="M12 17 H344.0" fill="none" stroke="#7a8891" stroke-width="2" stroke-linejoin="round"/>
+<path d="M25 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+<path d="M100 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+<path d="M175 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+<path d="M250 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+<path d="M325 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(178.0 0) rotate(0)"/>
+</g>
+</g>
+	<path d="M750 565 V593" fill="none" stroke="#161e22" stroke-width="14" stroke-linejoin="round"/>
+	<path d="M750 565 V593" fill="none" stroke="#a0a69a" stroke-width="9" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна під засувкою розвантаження -->
+	<path id="grain-flow-unloading-lower"
+		  d="M750 565 V593"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+	
+	<circle cx="726" cy="607" r="11" fill="#212529" stroke="#819298"/>
+	<text x="726" y="607" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">10</text>
+	
+	<g id="motor-unloading-conveyor" transform="translate(-8 0)">
+<rect x="713" y="624" width="26" height="24" rx="4" fill="url(#motor)" stroke="#92a0a8"/>
+<path d="M718 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M722 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M726 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M730 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M734 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<rect x="739" y="630" width="5" height="12" rx="1" fill="#8a999e" stroke="#9eafb3"/>
+<rect x="711" y="648" width="30" height="4" rx="0" fill="#65777d" stroke="#929fa7"/>
+</g>
+<text x="900" y="656" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Розвантажувальний транспортер</text>
+<rect x="816" y="666" width="168" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+<circle cx="828" cy="678.5" r="4" fill="#909da1" stroke="#a6b0b7" id="unloading-state-lamp"/>
+<text x="904.0" y="683" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="unloading-state">—</text>
+	<text x="900" y="707" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="unloading-mode">Режим: —</text>
+	<path d="M1082 607 H1111" fill="none" stroke="#a0a69a" stroke-width="8" stroke-linejoin="round"/>
+
+	<!-- Індикація потоку зерна між транспортерами -->
+	<path id="grain-flow-transfer"
+		  d="M1082 607 H1111"
+		  fill="none"
+		  stroke="#c6aa70"
+		  stroke-width="6"
+		  stroke-linejoin="round"
+		  stroke-dasharray="10 9"
+		  opacity="0"/>
+	<g id="conveyor-2">
+		<g transform="translate(1111 607) rotate(-44.3738415464648)">
+			<rect x="0" y="-14" width="258.81653733871025" height="28" rx="5" fill="url(#steel)" stroke="#b6c1c3"/>
+			<rect x="0" y="-8" width="258.81653733871025" height="16" rx="3" fill="#333e43" stroke="#79868e"/>
+
+			<!-- Рухома стрічка транспортера 2 -->
+			<path id="conveyor-2-belt" d="M0 0 H258.81653733871025" fill="none" stroke="#859398" stroke-width="12" stroke-dasharray="1 23" stroke-dashoffset="5"/>
+
+			<circle cx="0" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+			<circle cx="0" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+			<circle cx="258.81653733871025" cy="0" r="11" fill="url(#steel)" stroke="#aebbbd"/>
+			<circle cx="258.81653733871025" cy="0" r="4" fill="#46565e" stroke="#a0adb5"/>
+			<path d="M12 17 H246.81653733871025" fill="none" stroke="#7a8891" stroke-width="2" stroke-linejoin="round"/>
+			<path d="M25 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+			<path d="M100 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+			<path d="M175 17 l-8 13 h16 Z" fill="#48565c" stroke="#7c8993" stroke-width="1" stroke-linejoin="round"/>
+			<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(129.40826866935512 0) rotate(0)"/>
+		</g>
+	</g>
+
+	<circle cx="1111" cy="607" r="11" fill="#212529" stroke="#819298"/>
+	<text x="1111" y="607" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">11</text>
+	
+<g id="motor-conveyor-2">
+<rect x="1098" y="624" width="26" height="24" rx="4" fill="url(#motor)" stroke="#92a0a8"/>
+<path d="M1103 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1107 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1111 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1115 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1119 628 v16" fill="none" stroke="#465860" stroke-width="1" stroke-linejoin="round"/>
+<rect x="1124" y="630" width="5" height="12" rx="1" fill="#8a999e" stroke="#9eafb3"/>
+<rect x="1096" y="648" width="30" height="4" rx="0" fill="#65777d" stroke="#929fa7"/>
+</g>
+	<text x="1233.5" y="656" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Транспортер 2</text>
+	<rect x="1164.5" y="666" width="138" height="25" rx="3" fill="url(#status-surface)" stroke="#526168"/>
+	<circle cx="1176.5" cy="678.5" r="4" fill="#909da1" stroke="#a6b0b7" id="conveyor-2-state-lamp"/>
+	<text x="1237.5" y="683" font-size="13" fill="#d7dfe0" text-anchor="middle" font-weight="600" id="conveyor-2-state">—</text>
+	<text x="1233.5" y="707" font-size="12" fill="#aebbc4" text-anchor="middle" font-weight="400" id="conveyor-2-mode">Режим: —</text>
+<text x="1296" y="395" font-size="14" fill="#eef1f1" text-anchor="middle" font-weight="600">Видача зерна</text>
+	<g id="dispatch" transform="translate(0 12)">
+<path d="M1256 507 H1336 L1320 546 H1272 Z" fill="url(#hopper-metal)" stroke="#a7b3bb" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1275 556 H1317" fill="none" stroke="#a0adb5" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<path d="M-6 -5 L1 0 -6 5" fill="none" stroke="#e1dec7" stroke-width="1.8" stroke-linejoin="round" transform="translate(1296 483) rotate(90)"/>
+
+	<circle cx="1296" cy="538" r="11" fill="#212529" stroke="#819298"/>
+	<text x="1296" y="538" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">12</text>
+	
+	<g id="light-dispatch" transform="translate(14 -35)">
+<circle cx="1340" cy="554" r="5" fill="#77858a" stroke="#abb5bc"/>
+<path d="M1331 554 h-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1349 554 h4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M1340 545 v-4" fill="none" stroke="#8c9aa3" stroke-width="1" stroke-linejoin="round"/>
+</g>
+	<g id="diagram-legend">
+
+		<!-- Немає даних / Зупинено -->
+		<circle cx="55" cy="730" r="5" fill="#8b98a2" stroke="#9daab3"/>
+		<text x="67" y="734" font-size="12" fill="#bbc7c9">Немає даних</text>
+
+		<circle cx="55" cy="752" r="5" fill="#56616b" stroke="#9daab3"/>
+		<text x="67" y="756" font-size="12" fill="#bbc7c9">Зупинено</text>
+
+		<!-- Робота / Аварія -->
+		<circle cx="200" cy="730" r="5" fill="#41ad70" stroke="#9daab3"/>
+		<text x="212" y="734" font-size="12" fill="#bbc7c9">Робота</text>
+
+		<circle cx="200" cy="752" r="5" fill="#d65353" stroke="#9daab3"/>
+		<text x="212" y="756" font-size="12" fill="#bbc7c9">Аварія</text>
+
+		<!-- Потік зерна / Повітропровід -->
+		<path d="M325 730 H360" fill="none" stroke="#a0a69a" stroke-width="5"/>
+		<path d="M345 725 L353 730 L345 735" fill="none" stroke="#e1dec7" stroke-width="1.8"/>
+		<text x="372" y="734" font-size="12" fill="#bbc7c9">Потік зерна</text>
+
+		<path d="M325 752 H360" fill="none" stroke="#819da9" stroke-width="5" stroke-dasharray="8 4"/>
+		<text x="372" y="756" font-size="12" fill="#bbc7c9">Повітропровід</text>
+
+		<!-- Верхній та нижній рівні зерна -->
+		<text x="520" y="734" font-size="12" fill="#bbc7c9">ВР — верхній рівень зерна</text>
+		<text x="520" y="756" font-size="12" fill="#bbc7c9">НР — нижній рівень зерна</text>
+
+		<!-- Позиційний номер обладнання -->
+		<circle cx="775" cy="741" r="11" fill="#212529" stroke="#819298"/>
+		<text x="775" y="741" font-size="11" fill="#eef1f1" text-anchor="middle" dominant-baseline="central" font-weight="600">01</text>
+		<text x="793" y="745" font-size="12" fill="#bbc7c9">Позиційний номер</text>
+
+	</g>
+
+	<!-- Пожежна сигналізація -->
+	<g id="fire-alarm">
+		<rect x="985" y="720" width="385" height="40" rx="4" fill="#1a2227" stroke="#687680"/>
+		<rect id="fire-alarm-lamp" x="999" y="733" width="12" height="12" rx="2" fill="#8b98a2" stroke="#9daab3"/>
+		<text x="1020" y="744" font-size="13" fill="#eef1f1" text-anchor="start" font-weight="600">Пожежна сигналізація</text>
+		<text id="fire-alarm-state" x="1354" y="744" font-size="12" fill="#bbc7c9" text-anchor="end" font-weight="400">Немає даних</text>
+	</g>
+</svg>

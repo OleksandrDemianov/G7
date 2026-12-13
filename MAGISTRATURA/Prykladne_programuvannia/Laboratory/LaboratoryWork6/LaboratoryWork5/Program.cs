@@ -50,6 +50,11 @@ Console.WriteLine();
 bool? publishedFanState = null;
 bool? publishedConveyorState = null;
 
+// Початковий стан зерносховища
+system.TemperatureSensor.SetTemperature(31.0);
+system.HumiditySensor.SetHumidity(15.5);
+system.LevelSensor.SetLevel(85.0);
+
 for (int iteration = 1; ; iteration++)
 {
     Console.WriteLine($"Ітерація {iteration}");

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Новый профиль",
+    "Projects": [
+      {
+        "Path": "GrainStorageScada.Web\\GrainStorageScada.Web.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "LaboratoryWork5\\LaboratoryWork5.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
